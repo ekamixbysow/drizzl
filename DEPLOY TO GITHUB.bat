@@ -14,6 +14,9 @@ if not exist ".git" git init -b main
 if errorlevel 1 goto failed
 git config user.name "%OWNER%"
 git config user.email "%OWNER%@users.noreply.github.com"
+git config http.postBuffer 157286400
+git config http.version HTTP/1.1
+git config core.safecrlf false
 git remote remove origin >nul 2>nul
 git remote add origin "https://%OWNER%@github.com/%OWNER%/%REPO%.git"
 git add -A
